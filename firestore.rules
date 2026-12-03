@@ -1,0 +1,44 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    function signedIn() { return request.auth != null; }
+    function approvedMember() {
+      return signedIn()
+        && exists(/databases/$(database)/documents/members/$(request.auth.uid))
+        && get(/databases/$(database)/documents/members/$(request.auth.uid)).data.approved == true;
+    }
+
+    match /members/{userId} {
+      allow get: if signedIn() && request.auth.uid == userId;
+      allow list, create, update, delete: if false;
+    }
+
+    match /posts/{postId} {
+      allow read: if approvedMember();
+      allow create: if approvedMember()
+        && request.resource.data.authorUid == request.auth.uid
+        && request.resource.data.text is string
+        && request.resource.data.text.size() <= 500
+        && request.resource.data.keys().hasAll(['text','authorUid','authorName','createdAt'])
+        && (!('imageUrl' in request.resource.data) || request.resource.data.imageUrl is string);
+      allow update, delete: if approvedMember() && resource.data.authorUid == request.auth.uid;
+
+      match /likes/{userId} {
+        allow read: if approvedMember();
+        allow create: if approvedMember() && request.auth.uid == userId;
+        allow delete: if approvedMember() && request.auth.uid == userId;
+        allow update: if false;
+      }
+
+      match /comments/{commentId} {
+        allow read: if approvedMember();
+        allow create: if approvedMember()
+          && request.resource.data.authorUid == request.auth.uid
+          && request.resource.data.text is string
+          && request.resource.data.text.size() > 0
+          && request.resource.data.text.size() <= 300;
+        allow update, delete: if approvedMember() && resource.data.authorUid == request.auth.uid;
+      }
+    }
+  }
+}

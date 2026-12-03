@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#ffffff">
+  <title>Kayes Connect</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="#">Kayes Connect</a>
+    <span id="user-label" class="user-label"></span>
+    <button id="logout-btn" class="secondary hidden">Log out</button>
+  </header>
+
+  <main>
+    <section id="auth-panel" class="panel auth-panel">
+      <h1>Welcome to your circle</h1>
+      <p class="muted center">A private space for invited friends.</p>
+      <div class="tabs">
+        <button id="login-tab" class="tab active" type="button">Log in</button>
+        <button id="signup-tab" class="tab" type="button">Create account</button>
+      </div>
+      <form id="auth-form">
+        <label id="name-wrap" class="hidden">Your name
+          <input id="display-name" maxlength="40" autocomplete="name" placeholder="Your name">
+        </label>
+        <label>Email
+          <input id="email" type="email" required autocomplete="email" placeholder="you@example.com">
+        </label>
+        <label>Password
+          <input id="password" type="password" required minlength="6" autocomplete="current-password" placeholder="At least 6 characters">
+        </label>
+        <button class="primary full" type="submit" id="auth-submit">Log in</button>
+      </form>
+      <p id="auth-message" class="message" role="status"></p>
+    </section>
+
+    <section id="app-panel" class="hidden">
+      <section class="panel composer">
+        <h2>Create a post</h2>
+        <form id="post-form">
+          <textarea id="post-text" maxlength="500" placeholder="Write a caption for your friends..."></textarea>
+          <label class="file-label">Add a photo (optional)
+            <input id="post-image" type="file" accept="image/jpeg,image/png,image/webp">
+          </label>
+          <small>JPG, PNG or WebP · Up to 5 MB · Be sure you have permission to share a photo.</small>
+          <div id="image-preview-wrap" class="hidden">
+            <img id="image-preview" alt="Selected photo preview">
+            <button id="clear-image" type="button" class="secondary">Remove photo</button>
+          </div>
+          <div class="composer-footer">
+            <span id="upload-status" class="muted"></span>
+            <button class="primary" type="submit" id="post-submit">Share</button>
+          </div>
+        </form>
+        <p id="post-message" class="message" role="status"></p>
+      </section>
+
+      <section class="feed-section">
+        <div class="feed-heading"><h2>Friends' feed</h2><span class="muted">Approved members only</span></div>
+        <div id="feed"><p class="muted">Loading posts…</p></div>
+      </section>
+    </section>
+
+    <section id="blocked-panel" class="panel hidden">
+      <h2>Access pending</h2>
+      <p>Your account was created, but the owner has not approved it yet.</p>
+      <p class="muted">Ask the owner to add your account to the private members list. Then log out and log in again.</p>
+      <button id="blocked-logout" class="secondary">Log out</button>
+    </section>
+  </main>
+
+  <footer>Made for friends · Respect privacy and only share photos with permission.</footer>
+  <script type="module" src="app.js"></script>
+</body>
+</html>

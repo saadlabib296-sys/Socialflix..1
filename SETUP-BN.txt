@@ -1,0 +1,76 @@
+KAYES CONNECT — Photo + Comment Edition
+=========================================
+
+এই starter-এ আছে:
+- Email/password signup ও login
+- Owner-approved member gate
+- Text post এবং JPG/PNG/WebP photo post (সর্বোচ্চ 5 MB)
+- Friends feed
+- Like button
+- Comments
+- Firestore ও Storage security rules
+
+গুরুত্বপূর্ণ খরচ/সীমা:
+Firebase Authentication ও Firestore-এ Spark free quota আছে। কিন্তু Firebase Cloud Storage নতুন/পরিবর্তিত প্রজেক্টে ব্যবহার করতে billing/Blaze plan লাগতে পারে। Blaze-এ usage অনুযায়ী খরচ হতে পারে। তাই Storage চালু করার আগে Firebase Console-এর বর্তমান pricing দেখুন এবং billing যুক্ত করার আগে অভিভাবক/বিশ্বস্ত বড় কারও সাহায্য নিন। এই starter-এ ছবি upload-এর জন্য Firebase Storage দরকার। যদি একদম শূন্য খরচ বাধ্যতামূলক হয়, আপাতত text post + comments ব্যবহার করুন, অথবা অন্য free image hosting-এর শর্ত ও privacy আগে যাচাই করুন।
+
+ধাপ ১ — Firebase project
+1. https://console.firebase.google.com/ খুলুন।
+2. Add project চাপুন, নাম দিন kayes-connect (নামটি আগে নেওয়া থাকলে অন্য নাম দিন)।
+3. Continue করে project তৈরি করুন। Analytics চাইলে আপাতত off রাখতে পারেন।
+
+ধাপ ২ — Web app/config
+1. Project Overview-এর ⚙️ Project settings খুলুন।
+2. Your apps > </> Web app নির্বাচন করুন।
+3. App nickname: Kayes Connect দিন, Register app চাপুন।
+4. Firebase যে firebaseConfig দেখাবে, সেটি কপি করুন।
+5. ZIP-এর app.js ফাইলে firebaseConfig object-এর PASTE_... মানগুলোর জায়গায় নিজের আসল মান বসান।
+6. storageBucket-এ Firebase Console যেই exact bucket নাম দেয় সেটিই বসান।
+
+ধাপ ৩ — Authentication
+1. Build > Authentication > Get started।
+2. Sign-in method-এ Email/Password খুলে Enable করুন, Save চাপুন।
+
+ধাপ ৪ — Firestore Database
+1. Build > Firestore Database > Create database।
+2. আপনার region নির্বাচন করুন (পরে বদলানো কঠিন)।
+3. Create database করুন।
+4. Firestore-এর Rules tab খুলুন।
+5. ZIP-এর firestore.rules ফাইলের সব লেখা কপি করে Rules editor-এ paste করুন।
+6. Publish চাপুন।
+
+ধাপ ৫ — Storage (ছবি upload)
+1. Build > Storage > Get started।
+2. যদি billing/Blaze plan চাই, বুঝে না নিয়ে billing account যোগ করবেন না। অভিভাবক/বিশ্বস্ত বড় কারও সঙ্গে আগে আলোচনা করুন।
+3. Storage তৈরি হলে Rules tab খুলুন।
+4. ZIP-এর storage.rules ফাইলের সব লেখা paste করে Publish করুন।
+5. Firebase যে storageBucket নাম দিয়েছে সেটি app.js-এ বসানো আছে কি না যাচাই করুন।
+
+ধাপ ৬ — প্রথমবার নিজেকে member করুন
+1. Website চালু করে নিজের email দিয়ে account তৈরি করুন।
+2. Firebase Console > Authentication > Users-এ যান।
+3. নিজের user row থেকে UID কপি করুন।
+4. Firestore Database > Data > Start collection।
+5. Collection ID: members
+6. Document ID: আপনার UID (একদম হুবহু)
+7. Field: approved | boolean | true
+8. Save করুন।
+9. Website-এ log out করে আবার log in করুন।
+
+ধাপ ৭ — বন্ধুদের অনুমতি
+1. বন্ধুকে Website link দিন, সে নিজের email দিয়ে account খুলবে।
+2. Authentication > Users থেকে তার UID কপি করুন।
+3. Firestore > members collection-এ নতুন document বানান; Document ID = বন্ধুর UID।
+4. approved নামে boolean field দিন, value true।
+5. বন্ধু log out করে আবার log in করবে।
+শুধু যাদের UID members collection-এ approved=true, তারাই feed/post/photo/comment দেখতে পারবে।
+
+ধাপ ৮ — Website publish
+এই ZIP-এর index.html, style.css, app.js ফাইল GitHub repository-তে upload করে GitHub Pages চালু করতে পারেন। GitHub Pages static hosting দেয়; Firebase login/database/photo-র কাজ আলাদা করে করে।
+
+নিরাপত্তা:
+- Firebase config browser-এ দেখা যায়; সেটি password নয়। নিরাপত্তা Firestore/Storage Rules দিয়ে।
+- Firebase Console/Google password কাউকে দেবেন না।
+- Rules কখনো “allow read, write: if true” করবেন না।
+- ব্যক্তিগত/সংবেদনশীল ছবি শেয়ার করবেন না; ছবিতে থাকা সবার অনুমতি নিন।
+- Firebase billing alert/budget সতর্কতা দিতে পারে, কিন্তু সবসময় hard spending cap নয়। Usage নিয়মিত দেখুন।
+- এই starter-এ post/photo delete UI, profile editing, report/block, pagination beyond latest 40 posts, comment moderation নেই। এগুলো পরের ধাপে যোগ করা যায়।
